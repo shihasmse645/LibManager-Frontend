@@ -1,0 +1,167 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@400;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme for premium library dashboard
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+  */
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 216 8% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 216 8% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 216 8% 12%;
+
+    --primary: 224 72% 50%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 216 8% 93%;
+    --secondary-foreground: 216 8% 12%;
+
+    --muted: 216 8% 92%;
+    --muted-foreground: 216 8% 45%;
+
+    --accent: 276 100% 61%;
+    --accent-foreground: 210 40% 98%;
+
+    --success: 142 72% 29%;
+    --success-foreground: 210 40% 98%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 216 8% 93%;
+    --input: 216 8% 96%;
+    --ring: 224 72% 50%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 216 8% 8%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 224 72% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 216 8% 20%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 216 8% 15%;
+    --sidebar-ring: 224 72% 50%;
+  }
+
+  .dark {
+    --background: 216 10% 12%;
+    --foreground: 210 40% 98%;
+
+    --card: 216 10% 18%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 216 10% 18%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 224 72% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 216 10% 28%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 216 10% 28%;
+    --muted-foreground: 216 8% 65%;
+
+    --accent: 276 100% 61%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 142 72% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 216 10% 25%;
+    --input: 216 10% 20%;
+    --ring: 224 72% 50%;
+
+    --sidebar-background: 216 10% 8%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 224 72% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 216 10% 22%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 216 10% 18%;
+    --sidebar-ring: 224 72% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  h1 {
+    @apply text-4xl;
+  }
+
+  h2 {
+    @apply text-2xl;
+  }
+
+  h3 {
+    @apply text-xl;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  @supports (scrollbar-gutter: stable) {
+    html {
+      scrollbar-gutter: stable;
+    }
+  }
+}
+
+@layer components {
+  .input-base {
+    @apply flex h-10 rounded-lg border border-input bg-input px-3 py-2 text-sm file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .button-base {
+    @apply inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .card-base {
+    @apply rounded-xl border border-border bg-card p-6 shadow-sm transition-all duration-200 hover:shadow-md;
+  }
+}
